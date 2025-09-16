@@ -1,0 +1,29 @@
+<div class="confirmation-dialog">
+  <!-- Icon -->
+  <div class="dialog-icon">
+    <svg width="63" height="60" viewBox="0 0 65 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Speech bubble outline -->
+      <path d="M32.3636 1C15.0427 1 1 12.5991 1 26.9091C1.07275 30.4718 1.94355 33.9729 3.54831 37.1545C5.15306 40.3362 7.45092 43.1175 10.2727 45.2936L3.72727 61L21.1055 51.07C24.7458 52.2287 28.5433 52.8184 32.3636 52.8182C49.6845 52.8182 63.7273 41.2191 63.7273 26.9091C63.7273 12.5991 49.6845 1 32.3636 1Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <!-- Exclamation mark -->
+      <path d="M30.5 11h4v24h-4z M30.5 37h4v4h-4z" fill="currentColor"/>
+    </svg>
+  </div>
+
+  <!-- Title -->
+  <h2 class="dialog-title">{{ data.title }}</h2>
+
+  <!-- Message -->
+  <div class="dialog-content">
+    <p class="confirmation-message" [innerHTML]="data.message"></p>
+  </div>
+
+  <!-- Actions -->
+  <div class="dialog-actions">
+    <button type="button" class="confirm-btn" (click)="onConfirm()">
+      {{ getConfirmButtonText() }}
+    </button>
+    <button type="button" class="cancel-btn" (click)="onCancel()">
+      {{ getCancelButtonText() }}
+    </button>
+  </div>
+</div>

@@ -1,0 +1,286 @@
+// Planet Detail Component Styles
+
+.planet-details-container {
+  padding: 0 0 24px 0;
+  max-width: 1440px;
+  margin: 0 auto;
+  background: rgba(236, 239, 244, 1);
+  min-height: 100vh;
+  width: 100%;
+
+  .header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+    gap: 16px;
+    background: #FFF;
+    padding: 24px;
+    backdrop-filter: blur(10px);
+
+    .planet-name-section {
+      display: flex;
+      justify-content: start;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+
+      .back-btn {
+        display: flex;
+        justify-content: start;
+        align-items: center;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+
+      h1 {
+        margin: 0;
+        background: rgb(36,38,38);
+        background-clip: text;
+        font-size: 2.8rem;
+        font-weight: 700;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        display: flex;
+        justify-content: start;
+        text-align: left;
+      }
+    }
+
+    .action-buttons {
+      display: flex;
+      justify-content: end;
+      gap: 16px;
+      flex-wrap: wrap;
+
+      button {
+        padding: 12px 24px;
+        border-radius: 4px!important;
+        font-weight: 500;
+        text-transform: none;
+        min-width: 120px;
+        min-height: 40px;
+        box-shadow: none!important;
+
+
+        &[color="accent"] {
+          background-color: rgba(208, 220, 225, 1);
+          color: rgba(18, 81, 105, 1);
+          transition: all 0.3s ease;
+
+          &:hover {
+            background-color: rgb(151, 179, 192);
+            transition: all 0.3s ease;
+          }
+        }
+
+        &[color="warn"] {
+          background-color: rgba(1, 31, 73, 1);
+          color: rgba(255, 255, 255, 1);
+          transition: all 0.3s ease;
+
+
+          &:hover {
+            background-color: rgb(2, 53, 123);
+            transition: all 0.3s ease;
+          }
+        }
+      }
+    }
+  }
+
+  .content-grid {
+    display: grid;
+    grid-template-columns: 5fr 2fr 1fr;
+    gap: 12px;
+    padding: 24px;
+    margin: 0 20px;
+  }
+
+  .image-card {
+    .planet-image-container {
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 2fr 5fr;
+      align-items: left;
+      background: #fff;
+      border-radius: 8px;
+      background-color: #fff;
+    }
+
+    .planet-image {
+      width: 180px;
+      height: 180px;
+      object-fit: cover;
+      align-self: center;
+    }
+
+
+    .planet-name {
+        display: flex;
+        flex-direction: column;
+        justify-content: left;
+        align-items: left;
+        margin: 0 0 16px 0;
+        font-size: 2rem;
+        font-weight: 600;
+        color: #333;
+    }
+
+    .planet-description {
+        display: flex;
+        flex-direction: column;
+        justify-content: left;
+        align-items: left;
+        color: rgba(89, 95, 96, 1);
+        line-height: 1.6;
+        font-size: 14px;
+        line-height: 20px;
+        font-weight: 400;
+        margin: 0;
+        max-width: 325px;
+    }
+  }
+
+  .stats-card {
+    mat-card-content {
+      width: 100%;
+      padding: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: left;
+      gap: 12px;
+    }
+
+    .stat-item {
+      background: white;
+      border-radius: 8px;
+      text-align: center;
+      min-height: 13vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+
+
+      .stat-value {
+        font-size: 24px;
+        font-weight: 500;
+        line-height: 28px;
+        color: rgba(36, 38, 38, 1);
+        margin-bottom: 8px;
+        line-height: 1;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 20px;
+        color:rgba(89, 95, 96, 1);
+      }
+    }
+  }
+
+  // Loading state
+  .loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    gap: 16px;
+
+    p {
+      color: #666;
+      font-size: 1.1rem;
+    }
+  }
+
+  // Error state
+  .error-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 48px;
+    gap: 16px;
+    text-align: center;
+
+    mat-icon {
+      font-size: 48px;
+      width: 48px;
+      height: 48px;
+      color: #f44336;
+    }
+
+    p {
+      color: #666;
+      font-size: 1.1rem;
+      margin: 0;
+    }
+  }
+
+.mat-mdc-card {
+    background-color: inherit;
+    border-color: inherit;
+    border-radius: inherit;
+    box-shadow: none;
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+}
+
+  // Responsive design
+  @media (max-width: 1024px) {
+    .content-grid {
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: 20px;
+      margin: 0 16px;
+    }
+
+    .header-section {
+      padding: 20px;
+
+      h1 {
+        font-size: 2.2rem;
+      }
+    }
+  }
+
+  @media (max-width: 768px) {
+    .header-section {
+      flex-direction: column;
+      text-align: center;
+
+      .planet-name-section {
+        justify-content: center;
+      }
+
+      .action-buttons {
+        justify-content: center;
+      }
+    }
+
+    .image-card {
+      .planet-image {
+        width: 120px;
+        height: 120px;
+      }
+
+      .planet-name {
+        font-size: 1.6rem;
+      }
+    }
+
+    .stats-card {
+      .stat-item .stat-value {
+        font-size: 2rem;
+      }
+    }
+  }
+}

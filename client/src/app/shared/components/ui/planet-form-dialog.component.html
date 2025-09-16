@@ -1,0 +1,145 @@
+<div class="planet-form-dialog">
+    <h2 class="dialog-title">{{ getTitle() }}</h2>
+
+    <form [formGroup]="planetForm" (ngSubmit)="onSubmit()">
+      <div class="dialog-content">
+        <div class="form-row">
+            <div class="half-width">
+                <label class="field-label-upload">Photo</label>
+            </div>
+            <div class="file-upload-container half-width">
+                <input type="file" id="planet-image-file" accept="image/*" class="file-input" #fileInput>
+                <button type="button" class="browse-btn" (click)="fileInput.click()">Browse...</button>
+            </div>
+        </div>
+
+        @if (mode === 'edit' && existingImageUrl && !selectedFile) {
+          <div class="form-row">
+            <div class="form-field full-width">
+              <!-- <div class="existing-image-container">
+                <label class="existing-image-label">Current image:</label>
+                <img [src]="existingImageUrl" alt="Current planet image" class="existing-image">
+              </div> -->
+            </div>
+          </div>
+        }
+
+        @if (selectedFile) {
+          <div class="form-row">
+            <div class="form-field full-width">
+              <div class="selected-image-container">
+                <label class="selected-image-label">New image preview:</label>
+                <img [src]="getSelectedFilePreview()" alt="Selected image preview" class="selected-image">
+              </div>
+            </div>
+          </div>
+        }
+
+        <div class="form-row">
+          <div class="form-field full-width">
+            <label class="field-label">Name</label>
+            <input
+              type="text"
+              formControlName="planetName"
+              placeholder="Enter planet name"
+              class="form-input">
+            <div class="error-message" *ngIf="planetForm.get('planetName')?.hasError('required') && planetForm.get('planetName')?.touched">
+              Planet name is required
+            </div>
+            <div class="error-message" *ngIf="planetForm.get('planetName')?.hasError('minlength') && planetForm.get('planetName')?.touched">
+              Planet name must be at least 2 characters
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field full-width">
+            <label class="field-label">Description</label>
+            <textarea
+              formControlName="description"
+              rows="4"
+              placeholder="Enter planet description"
+              class="form-textarea"></textarea>
+            <div class="error-message" *ngIf="planetForm.get('description')?.hasError('required') && planetForm.get('description')?.touched">
+              Description is required
+            </div>
+            <div class="error-message" *ngIf="planetForm.get('description')?.hasError('minlength') && planetForm.get('description')?.touched">
+              Description must be at least 10 characters
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-field half-width">
+            <label class="field-label">Radius in km</label>
+            <input
+              type="number"
+              formControlName="planetRadiusKM"
+              placeholder="Enter radius"
+              class="form-input">
+            <div class="error-message" *ngIf="planetForm.get('planetRadiusKM')?.hasError('required') && planetForm.get('planetRadiusKM')?.touched">
+              Radius is required
+            </div>
+            <div class="error-message" *ngIf="planetForm.get('planetRadiusKM')?.hasError('min') && planetForm.get('planetRadiusKM')?.touched">
+              Radius must be positive
+            </div>
+          </div>
+          <div class="form-field half-width">
+            <label class="field-label">Color</label>
+            <select formControlName="planetColor" class="form-select">
+              <option value="">Select color</option>
+              <option value="Red">Red</option>
+              <option value="Blue">Blue</option>
+              <option value="Green">Green</option>
+              <option value="Yellow">Yellow</option>
+              <option value="Orange">Orange</option>
+              <option value="Purple">Purple</option>
+              <option value="White">White</option>
+              <option value="Brown">Brown</option>
+            </select>
+            <div class="error-message" *ngIf="planetForm.get('planetColor')?.hasError('required') && planetForm.get('planetColor')?.touched">
+              Planet color is required
+            </div>
+          </div>
+        </div>
+
+        <div formGroupName="distInMillionsKM" class="form-row">
+          <div class="form-field half-width">
+            <label class="field-label">Dist. from Sun</label>
+            <input
+              type="number"
+              formControlName="fromSun"
+              placeholder="Enter distance"
+              class="form-input">
+            <div class="error-message" *ngIf="planetForm.get('distInMillionsKM')?.get('fromSun')?.hasError('required') && planetForm.get('distInMillionsKM')?.get('fromSun')?.touched">
+              Distance from Sun is required
+            </div>
+            <div class="error-message" *ngIf="planetForm.get('distInMillionsKM')?.get('fromSun')?.hasError('min') && planetForm.get('distInMillionsKM')?.get('fromSun')?.touched">
+              Distance must be positive
+            </div>
+          </div>
+          <div class="form-field half-width">
+            <label class="field-label">Dist. from Earth</label>
+            <input
+              type="number"
+              formControlName="fromEarth"
+              placeholder="Enter distance"
+              class="form-input">
+            <div class="error-message" *ngIf="planetForm.get('distInMillionsKM')?.get('fromEarth')?.hasError('required') && planetForm.get('distInMillionsKM')?.get('fromEarth')?.touched">
+              Distance from Earth is required
+            </div>
+            <div class="error-message" *ngIf="planetForm.get('distInMillionsKM')?.get('fromEarth')?.hasError('min') && planetForm.get('distInMillionsKM')?.get('fromEarth')?.touched">
+              Distance must be positive
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="dialog-actions">
+        <button type="submit" class="confirm-btn" [disabled]="!planetForm.valid">
+          {{ getSubmitButtonText() }}
+        </button>
+        <button type="button" class="cancel-btn" (click)="onCancel()">Cancel</button>
+      </div>
+    </form>
+  </div>
